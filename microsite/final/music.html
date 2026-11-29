@@ -97,51 +97,34 @@
       overflow-wrap: break-word;
     }
 
-    .box {
+    /* About the music (paragraph section) */
+    .tours-box {
       background: #143f7a;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 30px 24px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
       border-radius: 0 20px 0 20px;
     }
 
-    .music-columns {
-      display: grid;
-      grid-template-columns: repeat(2, auto);
-      justify-content: center;
-      gap: 50px;
+    .about-music {
+      max-width: 790px;
+      margin: 0 auto;
+      text-align: center;
     }
 
-    .music-columns h2 {
-      margin-top: 0;
-      text-align: left;
+    .about-music h2 {
+      margin-bottom: 16px;
     }
 
-    .music-columns ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      text-align: left;
+    .about-music p {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.8;
+      margin: 0 0 16px;
     }
 
-    .music-columns .note {
-      font-size: 14px;
-      opacity: 0.75;
+    .about-music em {
       font-style: italic;
-      margin: 10px 0 0;
-      text-align: left;
-    }
-
-    .music-columns li a {
-      color: white;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      display: inline-block;
-      transition: filter 0.3s ease;
-    }
-
-    .music-columns li a:hover {
-      filter: brightness(2) drop-shadow(0 0 8px #a7dcde) drop-shadow(0 0 20px #a7dcde);
+      font-weight: 400;
     }
 
     .tours-box {
@@ -185,6 +168,14 @@
       margin: 0;
       opacity: 0.8;
       font-size: 15px;
+    }
+
+    .tour-card .tour-desc {
+      margin-top: 8px;
+      opacity: 1;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.5;
     }
 
     /* iPod gallery */
@@ -269,11 +260,40 @@
       color: white;
       text-decoration: underline;
       text-underline-offset: 4px;
+      transition: filter 0.3s ease;
     }
 
     .album-info a:hover {
       filter: brightness(2) drop-shadow(0 0 8px #a7dcde) drop-shadow(0 0 20px #a7dcde);
       text-decoration-thickness: 2px;
+    }
+
+    .album-info .album-link {
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    /* Popular songs inside the album box */
+    .album-songs h3 {
+      font-family: "Cinzel Decorative", serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin: 0 0 8px;
+    }
+
+    .album-songs ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .album-songs li {
+      margin-bottom: 4px;
+    }
+
+    .album-songs[hidden] {
+      display: none;
     }
 
     .ipod-dots {
@@ -340,11 +360,6 @@
         text-align: center;
       }
 
-      .music-columns {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
       /* dots sit below the album info box now, so no negative pull-up */
       .ipod-dots {
         margin-top: 24px;
@@ -382,6 +397,10 @@
 
       .album-info h2 {
         font-size: 21px;
+      }
+
+      .about-music p {
+        font-size: 16px;
       }
 
       .ipod-btn {
@@ -457,7 +476,7 @@
   <div class="layout">
 
     <div class="page-heading">
-      <h1>THE MUSIC</h1>
+      <h1>The MUSIC</h1>
       <p class="description">
         Explore Evanescence's albums, iconic songs, and live performances.
       </p>
@@ -477,67 +496,58 @@
         <div class="album-info">
           <h2 id="album-title"></h2>
           <p class="year" id="album-year"></p>
-          <a id="album-link" href="#" target="_blank" rel="noopener">Find Album on Apple Music</a>
+
+          <a id="album-link" class="album-link" href="#" target="_blank" rel="noopener">Find Album on Apple Music</a>
+
+          <div class="album-songs" id="album-songs">
+            <h3>Popular Songs</h3>
+            <ul id="album-songs-list"></ul>
+          </div>
         </div>
       </div>
 
       <div class="ipod-dots" id="ipod-dots"></div>
 
-      <div class="box">
-        <div class="music-columns">
-          <div>
-            <h2>Albums</h2>
-            <ul>
-              <li>Fallen (2003)</li>
-              <li>The Open Door (2006)</li>
-              <li>Evanescence (2011)</li>
-              <li>Synthesis (2017)</li>
-              <li>The Bitter Truth (2021)</li>
-              <li>Sanctuary (2026)</li>
-            </ul>
-            <p class="note">Albums shown on the iPod</p>
-          </div>
-
-          <div>
-            <h2>Popular Songs</h2>
-            <ul>
-              <li><a href="https://www.youtube.com/watch?v=3YxaaGgTQYM&list=RD3YxaaGgTQYM&start_radio=1" target="_blank" rel="noopener">Bring Me to Life</a></li>
-              <li><a href="https://www.youtube.com/watch?v=5anLPw0Efmo&list=RD5anLPw0Efmo&start_radio=1" target="_blank" rel="noopener">My Immortal</a></li>
-              <li><a href="https://www.youtube.com/watch?v=CdhqVtpR2ts&list=RDCdhqVtpR2ts&start_radio=1" target="_blank" rel="noopener">Going Under</a></li>
-              <li><a href="https://www.youtube.com/watch?v=PJGpsL_XYQI&list=RDPJGpsL_XYQI&start_radio=1" target="_blank" rel="noopener">Lithium</a></li>
-              <li><a href="https://www.youtube.com/watch?v=jhC1pI76Rqo&list=RDjhC1pI76Rqo&rco=1" target="_blank" rel="noopener">Everybody's Fool</a></li>
-              <li><a href="https://www.youtube.com/watch?v=_RrA-R5VHQs&list=RD_RrA-R5VHQs&start_radio=1" target="_blank" rel="noopener">Call Me When You're Sober</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <section class="about-music">
+        <h2>The Sound of a Generation</h2>
+        <p>
+          Evanescence has released six studio albums: <em>Fallen</em> (2003), <em>The Open Door</em> (2006),
+          <em>Evanescence</em> (2011), <em>Synthesis</em> (2017), <em>The Bitter Truth</em> (2021),
+          and <em>Sanctuary</em> (2026).
+        </p>
+    <p>With breakthrough hits like <em>Bring Me to Life</em> and <em>My Immortal</em>, Evanescence achieved international success and established a lasting presence in alternative rock. <em>Bring Me to Life</em> reached No. 1 on the UK Singles Chart and No. 5 on the US Billboard Hot 100, while their debut album, <em>Fallen</em>, peaked at No. 3 on the Billboard 200 and has sold more than 17 million copies worldwide.</p>
+      </section>
 
       <div class="tours-box">
-        <h2>Tours</h2>
+        <h2>Tour Archive</h2>
 
         <div class="tour-grid">
           <div class="tour-card">
             <img src="2006.jpg" alt="The Open Door Tour">
             <h3>The Open Door Tour</h3>
             <p>2006-2007</p>
+            <p class="tour-desc">Supporting the release of <em>The Open Door</em> with a series of international performances.</p>
           </div>
 
           <div class="tour-card">
             <img src="2017.jpg" alt="Synthesis Live">
             <h3>Synthesis Live</h3>
             <p>2017-2018</p>
+            <p class="tour-desc">An reimagining of songs with strings and electronic production for a new experience.</p>
           </div>
 
           <div class="tour-card">
             <img src="2022.jpg" alt="Worlds Collide">
             <h3>Worlds Collide</h3>
             <p>2022</p>
+            <p class="tour-desc">A co-headlining tour with Within Temptation across Europe and North America.</p>
           </div>
 
           <div class="tour-card">
             <img src="2026.jpg" alt="Sanctuary World Tour">
             <h3>Sanctuary World Tour</h3>
             <p>2026</p>
+            <p class="tour-desc">The band's latest and most successful tour to date, celebrating the release of <em>Sanctuary</em></p>
           </div>
         </div>
       </div>
@@ -572,37 +582,51 @@
         image: "ipod1.png",
         title: "Fallen",
         year: "2003",
-        link: "https://music.apple.com/us/search?term=Evanescence+Fallen"
+        link: "https://music.apple.com/us/search?term=Evanescence+Fallen",
+        songs: [
+          { name: "Bring Me to Life", url: "https://www.youtube.com/watch?v=3YxaaGgTQYM&list=RD3YxaaGgTQYM&start_radio=1" },
+          { name: "My Immortal", url: "https://www.youtube.com/watch?v=5anLPw0Efmo&list=RD5anLPw0Efmo&start_radio=1" },
+          { name: "Going Under", url: "https://www.youtube.com/watch?v=CdhqVtpR2ts&list=RDCdhqVtpR2ts&start_radio=1" },
+          { name: "Everybody's Fool", url: "https://www.youtube.com/watch?v=jhC1pI76Rqo&list=RDjhC1pI76Rqo&rco=1" }
+        ]
       },
       {
         image: "ipod2.png",
         title: "The Open Door",
         year: "2006",
-        link: "https://music.apple.com/us/search?term=Evanescence+The+Open+Door"
+        link: "https://music.apple.com/us/search?term=Evanescence+The+Open+Door",
+        songs: [
+          { name: "Call Me When You're Sober", url: "https://www.youtube.com/watch?v=_RrA-R5VHQs&list=RD_RrA-R5VHQs&start_radio=1" },
+          { name: "Lithium", url: "https://www.youtube.com/watch?v=PJGpsL_XYQI&list=RDPJGpsL_XYQI&start_radio=1" }
+        ]
       },
       {
         image: "ipod3.png",
         title: "Evanescence",
         year: "2011",
-        link: "https://music.apple.com/us/search?term=Evanescence+Evanescence+2011"
+        link: "https://music.apple.com/us/search?term=Evanescence+Evanescence+2011",
+        songs: []
       },
       {
         image: "ipod4.png",
         title: "Synthesis",
         year: "2017",
-        link: "https://music.apple.com/us/search?term=Evanescence+Synthesis"
+        link: "https://music.apple.com/us/search?term=Evanescence+Synthesis",
+        songs: []
       },
       {
         image: "ipod5.png",
         title: "The Bitter Truth",
         year: "2021",
-        link: "https://music.apple.com/us/search?term=Evanescence+The+Bitter+Truth"
+        link: "https://music.apple.com/us/search?term=Evanescence+The+Bitter+Truth",
+        songs: []
       },
       {
         image: "ipod6.png",
         title: "Sanctuary",
         year: "2026",
-        link: "https://music.apple.com/us/search?term=Evanescence+Sanctuary"
+        link: "https://music.apple.com/us/search?term=Evanescence+Sanctuary",
+        songs: []
       }
     ];
 
@@ -611,6 +635,8 @@
     const titleEl = document.getElementById("album-title");
     const yearEl = document.getElementById("album-year");
     const linkEl = document.getElementById("album-link");
+    const songsBox = document.getElementById("album-songs");
+    const songsList = document.getElementById("album-songs-list");
 
     let index = 0;
 
@@ -630,6 +656,20 @@
       titleEl.textContent = a.title;
       yearEl.textContent = a.year;
       linkEl.href = a.link;
+
+      // popular songs for this album (hidden if none)
+      songsList.innerHTML = "";
+      a.songs.forEach(s => {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = s.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = s.name;
+        li.appendChild(link);
+        songsList.appendChild(li);
+      });
+      songsBox.hidden = a.songs.length === 0;
 
       [...dotsBox.children].forEach((d, n) =>
         d.classList.toggle("active", n === index)
