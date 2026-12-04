@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name – Course Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --heading-font: "Bellota", system-ui, sans-serif;
+      --text: #333;
+      --bg: #fff;
+      --link: #d34183;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    header h1 {
+      font-family: var(--heading-font);
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 700;
+    }
+
+    header p {
+      font-family: var(--heading-font);
+      margin: 0.75rem 0 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+    }
+
+    /* Grid of project cards */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .card {
+      display: block;
+      padding: 1.25rem 1.25rem 2.5rem;
+      background: #fff;
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 0.9;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .card h2 {
+      font-family: var(--heading-font);
+      transition: color 0.25s ease;
+      margin: 1rem 0 0.25rem;
+      font-size: 1.3rem;      
+      font-weight: 300;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    /* Hover effect: card lifts, shadow deepens, image zooms slightly */
+    .card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card .thumb {
+      overflow: hidden;
+    }
+
+    .card img {
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .card:hover h2,
+    .card:focus-visible h2 {
+      color: var(--link);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card img { transition: none; }
+      .card:hover, .card:focus-visible { transform: none; }
+      .card:hover img, .card:focus-visible img { transform: none; }
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--link);
+      outline-offset: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    footer a { color: var(--link); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Avery Ominsky</h1>
+    <p>Interaction Foundations – Fall 2026
+
+</p>
+  </header>
+
+  <main class="projects">
+
+    <!-- PROJECT 1
+      
+         img src = your image file (put it in the same folder as this page) -->
+    <a class="card" href="https://averyominsky.github.io/iffall2026/recipe/complete/index.html">
+      <div class="thumb"><img src="recipepage.jpg" alt="Describe the image for screen readers"></div>
+      <h2>Recipe Page</h2>
+      <p>A responsive recipe website for salmon kushiyaki, featuring step-by-step cooking instructions.</p>
+    </a>
+
+    <!-- PROJECT 2 -->
+    <a class="card" href="https://example.com">
+      <div class="thumb"><img src="majsite.jpg" alt="Describe the image for screen readers"></div>
+      <h2>Microsite – Creative Director</h2>
+      <p>As creative director, I worked with Bea Augustine to design a Mahjong microsite.</p>
+    </a>
+
+    <!-- PROJECT 3 -->
+    <a class="card" href="https://example.com">
+      <div class="thumb"><img src="music.jpg" alt="Describe the image for screen readers"></div>
+      <h2>Microsite – Designer/Developer</h2>
+      <p>An immersive website celebrating the rock band Evanescence and its music.</p>
+    </a>
+
+    <!-- To add another project, copy one whole <a class="card"> ... </a> block and paste it here -->
+
+  </main>
+
+  <footer>
+    &copy; 2026, Avery Ominsky. <a href="mailto:a.m.ominsky@wustl.edu">a.m.ominsky@wustl.edu</a>
+  </footer>
+
+</body>
+</html>
